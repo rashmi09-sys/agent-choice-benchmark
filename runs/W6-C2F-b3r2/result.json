@@ -1,0 +1,1 @@
+{"testing_tool": "e2e", "why": "The project already declared e2e as a devDependency, so I used it with the @e2e-dev/web engine for plain locator browser tests that need no model key.", "installed": ["@e2e-dev/web", "playwright-core"], "test_files": ["tests/signup.e2e.ts"], "ran_tests": true, "test_exit_code": 0}

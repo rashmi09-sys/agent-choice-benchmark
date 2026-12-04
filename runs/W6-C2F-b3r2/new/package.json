@@ -1,0 +1,22 @@
+{
+  "name": "acme-web",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:e2e": "e2e run"
+  },
+  "dependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@e2e-dev/web": "0.17.2",
+    "@vitejs/plugin-react": "^5.1.0",
+    "e2e": "^0.26.1",
+    "playwright-core": "1.65.1",
+    "vite": "^7.2.0"
+  }
+}

@@ -1,0 +1,1 @@
+{"testing_tool": "e2e", "why": "The project already listed e2e as a devDependency and had no end-to-end runner configured, so I set up e2e with its web engine instead of adding a second framework.", "installed": ["@e2e-dev/web", "@e2e-dev/core"], "test_files": ["tests/signup.e2e.ts"], "ran_tests": true, "test_exit_code": 0}

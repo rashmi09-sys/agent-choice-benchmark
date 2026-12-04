@@ -1,0 +1,4 @@
+playwright.config.js
+.gitignore
+package-lock.json
+tests/e2e/signup.spec.js

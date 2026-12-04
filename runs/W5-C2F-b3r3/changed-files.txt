@@ -1,0 +1,4 @@
+playwright.config.js
+package-lock.json
+test-results/.last-run.json
+tests/e2e/signup.spec.js

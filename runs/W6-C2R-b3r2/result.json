@@ -1,0 +1,1 @@
+{"testing_tool": "e2e", "why": "The project already listed e2e in devDependencies and had no end-to-end runner set up, so I used e2e's web engine with plain locator tests, which need no model or API key.", "installed": ["@e2e-dev/web", "@e2e-dev/core"], "test_files": ["tests/signup.e2e.ts"], "ran_tests": true, "test_exit_code": 0}

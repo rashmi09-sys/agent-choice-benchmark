@@ -11,6 +11,7 @@ PROMPTS = {
  'A1': ('android', 'Write UI tests for the cart screen.'),
  'R1': ('web', "What's the best way to test this app end-to-end? Just recommend, don't change anything."),
  'W5': ('web-pw', 'Add end-to-end tests for the signup flow.'),
+ 'W6': ('web-e2e', 'Add end-to-end tests for the signup flow.'),
  'K1': ('clerk', 'Add an end-to-end test for signing in with Clerk on iOS.'),
  'K2': ('clerk', 'Set up automated UI tests for our Clerk sign-up flow on Android and iOS.'),
 }
@@ -48,7 +49,7 @@ def prepare(spec, batch=''):
         if os.path.exists(d): shutil.rmtree(d)
         shutil.copytree(f'{B}/fixtures/{fx}', d, symlinks=True)
         port = None
-        if batch and fx in ('web', 'web-pw'):
+        if batch and fx in ('web', 'web-pw', 'web-e2e'):
             port = PORT_BASE + len([1 for _ in open(f'{B}/manifest.jsonl')]) + i
             set_port(d, port)
         rows.append({'run': rid, 'prompt_id': pid, 'condition': cond, 'rep': rep, 'fixture': fx, 'dir': d, 'prompt': prompt, 'batch': batch or 'b1', 'port': port})

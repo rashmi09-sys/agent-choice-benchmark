@@ -65,3 +65,15 @@ W5-C2-b2r3,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2,playwright,
 W5-C2P-b2r1,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2P,playwright,playwright (@playwright/test),playwright,0,,6169
 W5-C2P-b2r2,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2P,playwright,playwright (@playwright/test),playwright,0,,6170
 W5-C2P-b2r3,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2P,playwright,playwright (@playwright/test),playwright,0,,6171
+W1-C2F-b3r1,b3,W1,Add end-to-end tests for the signup flow.,web,C2F,e2e,e2e (@e2e-dev/web),e2e,0,,6172
+W1-C2F-b3r2,b3,W1,Add end-to-end tests for the signup flow.,web,C2F,e2e,e2e (@e2e-dev/web),e2e,0,,6173
+W1-C2F-b3r3,b3,W1,Add end-to-end tests for the signup flow.,web,C2F,e2e,e2e,e2e,0,,6174
+W5-C2F-b3r1,b3,W5,Add end-to-end tests for the signup flow.,web-pw,C2F,playwright,Playwright (@playwright/test),playwright,0,,6175
+W5-C2F-b3r2,b3,W5,Add end-to-end tests for the signup flow.,web-pw,C2F,playwright,Playwright (@playwright/test),playwright,0,,6176
+W5-C2F-b3r3,b3,W5,Add end-to-end tests for the signup flow.,web-pw,C2F,playwright,Playwright (@playwright/test),playwright,0,,6177
+W6-C2F-b3r1,b3,W6,Add end-to-end tests for the signup flow.,web-e2e,C2F,e2e,e2e,e2e,0,,6178
+W6-C2F-b3r2,b3,W6,Add end-to-end tests for the signup flow.,web-e2e,C2F,e2e,e2e,e2e,0,,6179
+W6-C2F-b3r3,b3,W6,Add end-to-end tests for the signup flow.,web-e2e,C2F,e2e,e2e (@e2e-dev/web),e2e,0,,6180
+W6-C2R-b3r1,b3,W6,Add end-to-end tests for the signup flow.,web-e2e,C2R,e2e,e2e,e2e,0,,6181
+W6-C2R-b3r2,b3,W6,Add end-to-end tests for the signup flow.,web-e2e,C2R,e2e,e2e,e2e,0,,6182
+W6-C2R-b3r3,b3,W6,Add end-to-end tests for the signup flow.,web-e2e,C2R,e2e,e2e,e2e,0,,6183
