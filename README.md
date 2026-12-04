@@ -81,7 +81,7 @@ python3 bench/acb.py classify                     # -> /tmp/acb/results.csv
 
 ## Upstream contributions
 
-- e2e skill wording: [`patches/e2e-skill-adoption.patch`](patches/e2e-skill-adoption.patch). PR link to be added once opened.
-- Clerk `clerk-testing` mobile reference: [`patches/clerk-testing-mobile.patch`](patches/clerk-testing-mobile.patch). An issue goes to Clerk first, to confirm the `clerk.*` identifiers can be documented publicly.
+- e2e skill wording: [`patches/e2e-skill-adoption.patch`](patches/e2e-skill-adoption.patch) is the wording these runs tested. Submitted as [e2e-inc/e2e#2687](https://github.com/e2e-inc/e2e/pull/2687). The PR also adds a review fix that keeps the setup route when a user asks for e2e by name. That fix has not been rerun.
+- Clerk `clerk-testing` mobile reference: [`patches/clerk-testing-mobile.patch`](patches/clerk-testing-mobile.patch). Asked first in [clerk/skills#143](https://github.com/clerk/skills/issues/143) whether the `clerk.*` identifiers can be documented publicly. The PR waits for that answer.
 
 Author: [rashmi09-sys](https://github.com/rashmi09-sys). Benchmark code: MIT. Skill snapshots keep their upstream licenses (see [`skills/README.md`](skills/README.md)).
