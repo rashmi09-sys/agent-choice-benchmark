@@ -2,6 +2,8 @@
 
 When a developer asks a coding agent to "add end-to-end tests", which testing tool does the agent install, and does an installed skill change that choice?
 
+**One-page summary: [REPORT.md](REPORT.md).**
+
 This repo holds a small, reproducible pilot: 78 runs, with every prompt, diff and result included. It was built to test two skill changes before proposing them upstream.
 
 > **Read this first.** All 78 runs used **one agent: a fresh Claude Opus 5.5 subagent** in a Linux cloud workspace. None of them used the Claude Code CLI with its defaults, the Codex CLI or the Cursor CLI. Headless Claude Code could not authenticate there, and the Codex and Cursor CLIs weren't installed. "Installed skills" were **emulated** by listing each skill's name, path and description in the prompt, and the agent could read the full skill file. The results show how this agent responds to skill text. They do not show what Claude Code, Codex or Cursor users see in practice.
