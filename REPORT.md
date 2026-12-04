@@ -27,7 +27,7 @@ When a developer asks a coding agent to "add end-to-end tests", the agent picks 
 | --- | --- | --- |
 | e2e's own skill (before PR #2687) | e2e only if the user names e2e | Yes, but agents chose Playwright 6/6 |
 | Clerk `clerk-testing` skill | "Use with Playwright or Cypress" | No, though Clerk's iOS, Android and Expo SDKs run 63 e2e spec files |
-| Claude Code official marketplace (552 entries) | `playwright` | No |
+| Claude Code official marketplace (316 plugins) | `playwright` | No |
 | Cursor marketplace | `playwright`, published by Cursor and keyword-tagged `e2e` | No |
 | Codex plugins, Vercel plugin, Expo skills | Playwright, agent-browser, adb/simctl, Maestro example | No |
 | Search: "best E2E testing tool for Claude Code" | Vendor pages (TestMu, TestSprite, Shiplight, Momentic) | Not in the results I checked |
@@ -81,7 +81,7 @@ Ranked by expected effect on agent choice per hour. "What I would execute" assum
 | **Agent marketplaces** | Claude, Cursor and Codex list Playwright for testing | e2e listings; the repo already ships the manifests | Check submission status day 1; submit or chase | Listing live; installs; choice rate with plugin installed | Submission access; whether already submitted |
 | **Clerk mobile** | Clerk tests its SDKs with e2e; its skill says Playwright/Cypress | Mobile guidance in `clerk-testing` | Answer #143, open the PR, then a joint example | PR merged; Clerk mobile prompts choosing e2e | Clerk's answer on identifiers |
 | **Adopter → partner skills** | Clerk was found by reading its repos | A list of other e2e adopters whose own agent skills point elsewhere | Search public repos for `e2e.config.*` in orgs that publish skills; qualify the top 5 | Qualified partners; skill PRs merged | None to research; approval to contact |
-| **Expo** | `eas-simulator` verifies through agent-device; catalog lists `with-maestro` | A step that keeps the check as an e2e test; a `with-e2e` example | Port e2e's `examples/with-expo`; propose a controllers section | Example listed; iOS/Android prompts choosing e2e | Existing Expo relationship |
+| **Expo** | `eas-simulator` verifies through agent-device; catalog lists `with-maestro` | A step that keeps the check as an e2e test; a `with-e2e` example | Port e2e's `examples/with-expo`; propose a controllers section | Example listed; iOS/Android prompts choosing e2e | Expo maintainers' interest |
 | **Vercel** | CI end-to-end recipe is Playwright-only | An e2e recipe against preview deployments | A tested recipe offered as a plugin reference | Recipe published; choice rate with Vercel plugin | Maintainer interest |
 | **AI search** | Vendor-written rankings dominate | A neutral, dated comparison | Publish benchmark results, including where Playwright fits better | e2e cited in a fixed set of 20 queries, monthly | Content approval |
 
