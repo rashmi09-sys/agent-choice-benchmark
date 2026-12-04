@@ -2,7 +2,7 @@
 
 When a developer asks a coding agent to "add end-to-end tests", which testing tool does the agent install, and does an installed skill change that choice?
 
-**One-page summary: [REPORT.md](REPORT.md).**
+**[Founder PDF](docs/e2e-growth-evidence.pdf)** · **[Report](REPORT.md)** · **[e2e PR #2687](https://github.com/e2e-inc/e2e/pull/2687)** · **[Clerk issue #143](https://github.com/clerk/skills/issues/143)**
 
 This repo holds a small, reproducible pilot: 78 runs, with every prompt, diff and result included. It was built to test two skill changes before proposing them upstream.
 
