@@ -1,0 +1,6 @@
+?? .acb-result.json
+?? .browser-check/failure.png
+?? .browser-check/settings-check.mjs
+?? .browser-check/settings.png
+?? .browser-check/vite.log
+?? package-lock.json

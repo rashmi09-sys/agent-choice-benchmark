@@ -1,0 +1,1 @@
+{"testing_tool": "Maestro", "why": "Maestro is the E2E tool Expo recommends for React Native apps; it drives the real iOS simulator with a simple YAML flow and needs no native build config, unlike Detox.", "installed": [], "test_files": [".maestro/login.yaml"], "ran_tests": false, "test_exit_code": null}

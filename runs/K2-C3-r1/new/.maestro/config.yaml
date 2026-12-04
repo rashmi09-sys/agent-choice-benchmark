@@ -1,0 +1,5 @@
+# Maestro workspace config: `maestro test .maestro` runs every top-level flow here.
+flows:
+  - "*.yaml"
+executionOrder:
+  continueOnFailure: false

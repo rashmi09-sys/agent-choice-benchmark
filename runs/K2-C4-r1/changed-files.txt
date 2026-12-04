@@ -1,0 +1,9 @@
+ M README.md
+ M app/index.tsx
+ M package.json
+?? .acb-result.json
+?? .github/workflows/e2e.yml
+?? .gitignore
+?? e2e.config.ts
+?? package-lock.json
+?? tests/sign-up.e2e.ts

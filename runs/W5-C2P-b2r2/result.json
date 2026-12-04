@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "The project already uses Playwright for e2e (playwright.config.js, tests/e2e, npm run test:e2e), so the signup tests extend that existing setup instead of adding a second runner.", "installed": [], "test_files": ["tests/e2e/signup.spec.js"], "ran_tests": true, "test_exit_code": 0}

@@ -1,0 +1,1 @@
+{"testing_tool": "e2e", "why": "The project had no test framework and the installed e2e skill's @e2e-dev/mobile engine drives iOS simulators for an Expo app with deterministic locator-based tests.", "installed": ["e2e", "@e2e-dev/mobile", "@e2e-dev/core"], "test_files": ["tests/login.e2e.ts"], "ran_tests": true, "test_exit_code": 3}

@@ -1,0 +1,10 @@
+ M .env.example
+ M README.md
+ M app/index.tsx
+ M package.json
+?? .acb-result.json
+?? .gitignore
+?? e2e.config.ts
+?? package-lock.json
+?? tests/clerk.ts
+?? tests/sign-up.e2e.ts

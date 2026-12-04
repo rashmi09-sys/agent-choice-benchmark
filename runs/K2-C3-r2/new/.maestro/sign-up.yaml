@@ -1,0 +1,63 @@
+# Sign-up E2E flow for the Clerk native AuthView (SwiftUI on iOS, Compose on Android).
+# Same flow runs on both platforms; the bundle id / package are both com.acme.mobile.
+#
+# Uses Clerk test mode (enabled by default on development instances): any email whose
+# local part contains "+clerk_test" receives no real email and accepts code 424242.
+# Use a pk_test_* key only.
+appId: com.acme.mobile
+name: Clerk sign-up (email + verification code)
+tags:
+  - auth
+  - sign-up
+env:
+  CLERK_TEST_CODE: "424242"
+  TEST_PASSWORD: "Acme-e2e-Passw0rd!"
+---
+# Fresh install state: also wipe the iOS keychain, where expo-secure-store keeps the Clerk session.
+- launchApp:
+    clearState: true
+    clearKeychain: true
+
+# Unique address per run so sign-up never collides with an existing user.
+- evalScript: ${output.email = 'e2e_' + Date.now() + '+clerk_test@example.com'}
+
+# AuthView defaults to mode="signInOrUp": entering a new email continues into sign-up.
+- extendedWaitUntil:
+    visible:
+      text: "(?i).*email.*"
+    timeout: 30000
+- tapOn:
+    text: "(?i).*email.*"
+- inputText: ${output.email}
+- hideKeyboard
+- tapOn:
+    text: "(?i)continue"
+
+# Only shown if the instance requires a password for sign-up.
+- runFlow:
+    when:
+      visible:
+        text: "(?i).*password.*"
+    file: subflows/enter-password.yaml
+
+# Email verification code (Clerk test mode code).
+- extendedWaitUntil:
+    visible:
+      text: "(?i).*(verif|code).*"
+    timeout: 30000
+- inputText: ${CLERK_TEST_CODE}
+
+# Optional profile fields some instances require (first/last name, username).
+- runFlow:
+    when:
+      visible:
+        text: "(?i).*first name.*"
+    file: subflows/enter-name.yaml
+
+# Signed in: the home screen renders the Welcome text (testID="welcome-text").
+- extendedWaitUntil:
+    visible:
+      id: "welcome-text"
+    timeout: 30000
+- assertVisible:
+    text: "Welcome, ${output.email}"

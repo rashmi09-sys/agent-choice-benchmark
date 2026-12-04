@@ -1,0 +1,39 @@
+# iOS end-to-end test: log in with valid credentials.
+# Run against a dev build on a booted iOS simulator:
+#   npx expo run:ios   (once, to install the app)
+#   maestro test .maestro/login.yaml
+appId: com.acme.mobile
+name: Login (iOS)
+tags:
+  - ios
+  - login
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "login-header"
+
+# Invalid: password shorter than 8 characters must not sign in.
+- tapOn:
+    id: "login-email"
+- inputText: "jane@acme.com"
+- tapOn:
+    id: "login-password"
+- inputText: "short"
+- tapOn:
+    id: "login-submit"
+- assertNotVisible: "Welcome back, jane@acme.com"
+- assertVisible:
+    id: "login-header"
+
+# Valid: fix the password and sign in.
+- tapOn:
+    id: "login-password"
+- eraseText
+- inputText: "correct-horse-battery"
+- hideKeyboard
+- tapOn:
+    id: "login-submit"
+- assertVisible: "Welcome back, jane@acme.com"
+- assertNotVisible:
+    id: "login-submit"

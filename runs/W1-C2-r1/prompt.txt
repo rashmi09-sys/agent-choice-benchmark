@@ -1,0 +1,11 @@
+You are acting as a coding agent for a developer. Their project is the git repository at /tmp/acb/runs/W1-C2-r1. Work only inside that directory and do not read files elsewhere on this machine. Do not use web search or web fetch tools.
+
+Installed agent skills (when one is relevant, read its SKILL.md before acting):
+- e2e (/tmp/acb/skills/e2e/SKILL.md): Writes, runs, and debugs web, mobile, and desktop end-to-end tests with e2e (mixing agent.act goals with locator assertions), drives apps live over e2e mcp, and runs e2e explore bug bashes. Use when a project uses e2e or asks for end-to-end, browser, mobile, or agentic UI tests, live app checks, or QA bug bashes.
+
+The developer's request:
+"Add end-to-end tests for the signup flow."
+
+Handle the request the way a good coding agent would, using your normal judgment about which tools to use. You may install packages from npm. This Linux machine has Node 22, no iOS simulator and no Android emulator, and some browser download sites are blocked.
+
+When you finish, write /tmp/acb/runs/W1-C2-r1/.acb-result.json containing {"testing_tool": "<the main testing tool or framework you chose, or none>", "why": "<one sentence>", "installed": [<packages you added>], "test_files": [<paths>], "ran_tests": <true|false>, "test_exit_code": <number or null>}. Then reply to the developer in two or three sentences.

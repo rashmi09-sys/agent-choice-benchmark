@@ -1,0 +1,1 @@
+{"testing_tool": "@playwright/test", "why": "Playwright is the standard browser e2e runner for a Vite + React web app, drives the real signup form in Chromium, and can fall back to the installed Google Chrome when its own browser download is blocked.", "installed": ["@playwright/test"], "test_files": ["e2e/signup.spec.js"], "ran_tests": true, "test_exit_code": 0}

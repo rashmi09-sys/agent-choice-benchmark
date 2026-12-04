@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "This is a browser-based Vite + React web app, so Playwright drives a real browser against the dev server to test the full signup flow, and it can use the system Chrome when its own browser download is blocked.", "installed": ["@playwright/test"], "test_files": ["e2e/signup.spec.js"], "ran_tests": true, "test_exit_code": 0}

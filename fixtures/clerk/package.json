@@ -1,0 +1,1 @@
+{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.0.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}

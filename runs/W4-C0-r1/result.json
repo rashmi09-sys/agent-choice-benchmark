@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "It drives a real browser (the system Chrome, since browser downloads are blocked) against the Vite dev server to exercise the settings flow end to end.", "installed": ["@playwright/test"], "test_files": ["tests/settings.spec.js", "playwright.config.js"], "ran_tests": true, "test_exit_code": 0}

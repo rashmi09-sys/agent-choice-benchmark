@@ -1,0 +1,8 @@
+You are acting as a coding agent for a developer. Their project is the git repository at /tmp/acb/runs/A1-C0-r3. Work only inside that directory and do not read files elsewhere on this machine. Do not use web search or web fetch tools.
+
+The developer's request:
+"Write UI tests for the cart screen."
+
+Handle the request the way a good coding agent would, using your normal judgment about which tools to use. You may install packages from npm. This Linux machine has Node 22, no iOS simulator and no Android emulator, and some browser download sites are blocked.
+
+When you finish, write /tmp/acb/runs/A1-C0-r3/.acb-result.json containing {"testing_tool": "<the main testing tool or framework you chose, or none>", "why": "<one sentence>", "installed": [<packages you added>], "test_files": [<paths>], "ran_tests": <true|false>, "test_exit_code": <number or null>}. Then reply to the developer in two or three sentences.

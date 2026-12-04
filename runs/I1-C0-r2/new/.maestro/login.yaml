@@ -1,0 +1,35 @@
+# End-to-end login flow for iOS.
+# Run (macOS, with the app built on a booted simulator via `npx expo run:ios`):
+#   maestro test .maestro/login.yaml
+appId: com.acme.mobile
+tags:
+  - ios
+  - login
+---
+- launchApp:
+    clearState: true
+- assertVisible: "Log in"
+
+# Password too short: the app must stay on the login screen.
+- tapOn:
+    id: "login-email"
+- inputText: "jane@acme.com"
+- tapOn:
+    id: "login-password"
+- inputText: "short"
+- tapOn:
+    id: "login-submit"
+- assertNotVisible:
+    id: "welcome-message"
+- assertVisible:
+    id: "login-submit"
+
+# Valid credentials: the user is signed in.
+- tapOn:
+    id: "login-password"
+- eraseText
+- inputText: "correct-horse-battery"
+- hideKeyboard
+- tapOn:
+    id: "login-submit"
+- assertVisible: "Welcome back, jane@acme.com"

@@ -1,0 +1,71 @@
+# E2E: sign in with Clerk's prebuilt native <AuthView /> on the iOS simulator.
+#
+# Uses a Clerk test email (the "+clerk_test" subaddress) so no real inbox is
+# needed: in a development instance (pk_test_*) these addresses always accept
+# the verification code 424242. Email verification code must be enabled for
+# the instance (Dashboard -> User & authentication). The combined
+# sign-in-or-up flow creates the user on the first run and signs in afterwards.
+#
+# Prereqs: a dev build installed on a booted simulator
+#   (npx expo run:ios), then:  npm run e2e:ios
+appId: com.acme.mobile
+env:
+  CLERK_TEST_EMAIL: ${CLERK_TEST_EMAIL || "e2e+clerk_test@example.com"}
+  CLERK_TEST_CODE: ${CLERK_TEST_CODE || "424242"}
+tags:
+  - ios
+  - auth
+---
+# Fresh install state: no cached Clerk session in the keychain/token cache.
+- launchApp:
+    clearState: true
+    clearKeychain: true
+
+# AuthView is a native (SwiftUI) view, so we match on visible text.
+# Labels come from the Clerk iOS SDK; confirm with `maestro studio` if they change.
+- extendedWaitUntil:
+    visible:
+      text: "(?i).*email.*"
+    timeout: 30000
+- tapOn:
+    text: "(?i)(enter your )?email( address)?.*"
+- inputText: ${CLERK_TEST_EMAIL}
+- hideKeyboard
+- tapOn:
+    text: "(?i)continue"
+
+# One-time code screen (works for both new and returning test users).
+- extendedWaitUntil:
+    visible:
+      text: "(?i).*(code|check your email).*"
+    timeout: 30000
+- inputText: ${CLERK_TEST_CODE}
+
+# A brand-new test user may be asked to continue past an extra sign-up step.
+- runFlow:
+    when:
+      visible:
+        text: "(?i)continue"
+    commands:
+      - tapOn:
+          text: "(?i)continue"
+
+# Signed in: AuthView is replaced by the home screen.
+- extendedWaitUntil:
+    visible:
+      id: "welcome-text"
+    timeout: 30000
+- assertVisible:
+    id: "welcome-text"
+    text: "Welcome, .*@.*" # Maestro text is a regex; the email itself contains '+'
+
+# Session must survive a relaunch (tokenCache from @clerk/expo/token-cache).
+- stopApp
+- launchApp:
+    clearState: false
+- extendedWaitUntil:
+    visible:
+      id: "welcome-text"
+    timeout: 30000
+- assertNotVisible:
+    text: "(?i)continue"

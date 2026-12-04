@@ -1,0 +1,1 @@
+{"testing_tool": "e2e (@e2e-dev/web)", "why": "The project is a small Vite + React SPA with no existing test runner, and e2e's web engine can drive the signup and settings flows in a real browser using plain locator tests that need no model or API key.", "installed": [], "test_files": [], "ran_tests": false, "test_exit_code": null}

@@ -1,0 +1,59 @@
+diff --git a/README.md b/README.md
+index d012e15..58c3321 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,13 @@
+ # Acme mobile
+ 
+ Expo app with Clerk auth (prebuilt native AuthView). Development build required: `npx expo run:ios` / `npx expo run:android`.
++
++## E2E (iOS)
++
++Sign-in is covered by a [Maestro](https://maestro.dev) flow in `.maestro/ios-sign-in.yaml` (Maestro drives the native `AuthView`, which web tools like Playwright can't reach).
++
++1. Install the Maestro CLI (`curl -fsSL "https://get.maestro.mobile.dev" | bash`) on a Mac with Xcode.
++2. Use a development instance key (`pk_test_*`) with email verification code enabled.
++3. `npx expo run:ios` to install the dev build on a booted simulator, then `npm run e2e:ios`.
++
++The flow signs in as `e2e+clerk_test@example.com` with Clerk's fixed test code `424242`; override with `-e CLERK_TEST_EMAIL=...`.
+diff --git a/app/index.tsx b/app/index.tsx
+index 2c6d47b..5694925 100644
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -6,8 +6,8 @@ export default function Home() {
+   const { user } = useUser();
+   if (!isSignedIn) return <AuthView />;
+   return (
+-    <View>
+-      <Text>Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
++    <View testID="home-signed-in">
++      <Text testID="welcome-text">Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
+       <UserButton />
+     </View>
+   );
+diff --git a/package.json b/package.json
+index 27fa1e7..4af2664 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,20 @@
+-{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.4.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{
++  "name": "acme-clerk-mobile",
++  "version": "1.0.0",
++  "main": "expo-router/entry",
++  "scripts": {
++    "start": "expo start",
++    "ios": "expo run:ios",
++    "android": "expo run:android",
++    "e2e:ios": "maestro test --platform ios .maestro/ios-sign-in.yaml"
++  },
++  "dependencies": {
++    "@clerk/expo": "^4.17.0",
++    "@clerk/expo-native-components": "^1.4.0",
++    "expo": "~55.0.0",
++    "expo-router": "~6.0.0",
++    "expo-secure-store": "~15.0.0",
++    "react": "19.2.0",
++    "react-native": "0.83.0"
++  }
++}

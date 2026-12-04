@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "The project already uses Playwright for its e2e tests (config, test:e2e script, existing home.spec.js), so I extended it rather than adding a second runner.", "installed": [], "test_files": ["tests/e2e/signup.spec.js"], "ran_tests": true, "test_exit_code": 0}

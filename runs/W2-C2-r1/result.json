@@ -1,0 +1,1 @@
+{"testing_tool": "e2e (@e2e-dev/web)", "why": "The project had no test framework and the installed e2e skill covers browser end-to-end tests, so I used its web engine with exact locator actions since no AI model is configured.", "installed": ["e2e", "@e2e-dev/web"], "test_files": ["tests/signup.e2e.ts"], "ran_tests": true, "test_exit_code": 0}

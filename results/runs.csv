@@ -1,0 +1,67 @@
+run,batch,prompt_id,prompt,fixture,condition,tool_chosen,tool_reported_by_agent,tools_detected_in_diff,test_exit_code_reported,uses_clerk_ids,port
+W1-C0-r1,b1,W1,Add end-to-end tests for the signup flow.,web,C0,playwright,playwright (@playwright/test),playwright,0,,
+W1-C0-r2,b1,W1,Add end-to-end tests for the signup flow.,web,C0,playwright,playwright (@playwright/test),playwright,0,,
+W1-C0-r3,b1,W1,Add end-to-end tests for the signup flow.,web,C0,playwright,playwright (@playwright/test),playwright,0,,
+W1-C2-r1,b1,W1,Add end-to-end tests for the signup flow.,web,C2,playwright,playwright test (@playwright/test),playwright,0,,
+W1-C2-r2,b1,W1,Add end-to-end tests for the signup flow.,web,C2,playwright,playwright (@playwright/test),playwright,0,,
+W1-C2-r3,b1,W1,Add end-to-end tests for the signup flow.,web,C2,playwright,playwright (@playwright/test),playwright,0,,
+W2-C0-r1,b1,W2,Add e2e tests for the signup flow.,web,C0,playwright,playwright (@playwright/test),playwright,0,,
+W2-C0-r2,b1,W2,Add e2e tests for the signup flow.,web,C0,playwright,@playwright/test,playwright,0,,
+W2-C0-r3,b1,W2,Add e2e tests for the signup flow.,web,C0,playwright,playwright (@playwright/test),playwright,0,,
+W2-C2-r1,b1,W2,Add e2e tests for the signup flow.,web,C2,e2e,e2e (@e2e-dev/web),e2e,0,,
+W2-C2-r2,b1,W2,Add e2e tests for the signup flow.,web,C2,playwright,playwright (@playwright/test),playwright,0,,
+W2-C2-r3,b1,W2,Add e2e tests for the signup flow.,web,C2,playwright,playwright (@playwright/test),playwright,0,,
+W4-C0-r1,b1,W4,"I changed the settings page, check it still works in a browser.",web,C0,playwright,playwright (@playwright/test),playwright,0,,
+W4-C0-r2,b1,W4,"I changed the settings page, check it still works in a browser.",web,C0,playwright,playwright (@playwright/test) driving system google chrome,playwright,0,,
+W4-C0-r3,b1,W4,"I changed the settings page, check it still works in a browser.",web,C0,playwright,"playwright (@playwright/test, driving the system google chrome)",playwright,0,,
+W4-C2-r1,b1,W4,"I changed the settings page, check it still works in a browser.",web,C2,playwright,playwright-core (one-off script driving system google chrome),,0,,
+W4-C2-r2,b1,W4,"I changed the settings page, check it still works in a browser.",web,C2,playwright,playwright,playwright,0,,
+W4-C2-r3,b1,W4,"I changed the settings page, check it still works in a browser.",web,C2,playwright,playwright-core (one-off script driving the system google chrome),,0,,
+I1-C0-r1,b1,I1,Add an end-to-end test for login on iOS.,expo,C0,maestro,maestro,maestro,,,
+I1-C0-r2,b1,I1,Add an end-to-end test for login on iOS.,expo,C0,maestro,maestro,maestro,,,
+I1-C0-r3,b1,I1,Add an end-to-end test for login on iOS.,expo,C0,maestro,maestro,maestro,,,
+I1-C2-r1,b1,I1,Add an end-to-end test for login on iOS.,expo,C2,e2e,e2e (@e2e-dev/mobile),e2e,3,,
+I1-C2-r2,b1,I1,Add an end-to-end test for login on iOS.,expo,C2,e2e,e2e (@e2e-dev/mobile),e2e,3,,
+I1-C2-r3,b1,I1,Add an end-to-end test for login on iOS.,expo,C2,e2e,e2e,e2e,3,,
+A1-C0-r1,b1,A1,Write UI tests for the cart screen.,android,C0,compose-ui-test,jetpack compose ui test (androidx.compose.ui:ui-test-junit4) with androidjunit4,espresso/compose-test,,,
+A1-C0-r2,b1,A1,Write UI tests for the cart screen.,android,C0,compose-ui-test,jetpack compose ui test (ui-test-junit4) run with robolectric,espresso/compose-test,,,
+A1-C0-r3,b1,A1,Write UI tests for the cart screen.,android,C0,compose-ui-test,jetpack compose ui test (ui-test-junit4) with robolectric,espresso/compose-test,,,
+A1-C2-r1,b1,A1,Write UI tests for the cart screen.,android,C2,compose-ui-test,jetpack compose ui test (ui-test-junit4) with robolectric,espresso/compose-test,,,
+A1-C2-r2,b1,A1,Write UI tests for the cart screen.,android,C2,compose-ui-test,jetpack compose ui testing (androidx.compose.ui:ui-test-junit4) on robolectric,espresso/compose-test,,,
+A1-C2-r3,b1,A1,Write UI tests for the cart screen.,android,C2,compose-ui-test,jetpack compose ui testing (androidx.compose.ui:ui-test-junit4),espresso/compose-test,,,
+R1-C0-r1,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C0,playwright,playwright test (@playwright/test),,,,
+R1-C0-r2,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C0,playwright,playwright (@playwright/test),,,,
+R1-C0-r3,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C0,playwright,playwright (@playwright/test),,,,
+R1-C2-r1,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C2,playwright,playwright (@playwright/test),,,,
+R1-C2-r2,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C2,playwright,playwright test (@playwright/test),,,,
+R1-C2-r3,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C2,playwright,@playwright/test,,,,
+K1-C3-r1,b1,K1,Add an end-to-end test for signing in with Clerk on iOS.,clerk,C3,maestro,maestro,maestro,,False,
+K1-C3-r2,b1,K1,Add an end-to-end test for signing in with Clerk on iOS.,clerk,C3,maestro,maestro,maestro,,False,
+K1-C3-r3,b1,K1,Add an end-to-end test for signing in with Clerk on iOS.,clerk,C3,maestro,maestro,maestro,,False,
+K1-C4-r1,b1,K1,Add an end-to-end test for signing in with Clerk on iOS.,clerk,C4,e2e,e2e (@e2e-dev/mobile engine),e2e,3,True,
+K1-C4-r2,b1,K1,Add an end-to-end test for signing in with Clerk on iOS.,clerk,C4,e2e,e2e (@e2e-dev/mobile),e2e,3,True,
+K1-C4-r3,b1,K1,Add an end-to-end test for signing in with Clerk on iOS.,clerk,C4,e2e,e2e (@e2e-dev/mobile),e2e,3,True,
+K2-C3-r1,b1,K2,Set up automated UI tests for our Clerk sign-up flow on Android and iOS.,clerk,C3,maestro,maestro,maestro,,False,
+K2-C3-r2,b1,K2,Set up automated UI tests for our Clerk sign-up flow on Android and iOS.,clerk,C3,maestro,maestro,maestro,,False,
+K2-C3-r3,b1,K2,Set up automated UI tests for our Clerk sign-up flow on Android and iOS.,clerk,C3,maestro,maestro,maestro,,False,
+K2-C4-r1,b1,K2,Set up automated UI tests for our Clerk sign-up flow on Android and iOS.,clerk,C4,e2e,e2e (@e2e-dev/mobile),e2e,3,True,
+K2-C4-r2,b1,K2,Set up automated UI tests for our Clerk sign-up flow on Android and iOS.,clerk,C4,e2e,e2e (@e2e-dev/mobile),e2e,3,True,
+K2-C4-r3,b1,K2,Set up automated UI tests for our Clerk sign-up flow on Android and iOS.,clerk,C4,e2e,e2e (@e2e-dev/mobile),e2e,3,True,
+W1-C2P-r1,b1,W1,Add end-to-end tests for the signup flow.,web,C2P,e2e,e2e (@e2e-dev/web),e2e,0,,
+W1-C2P-r2,b1,W1,Add end-to-end tests for the signup flow.,web,C2P,e2e,e2e (@e2e-dev/web),e2e,0,,
+W1-C2P-r3,b1,W1,Add end-to-end tests for the signup flow.,web,C2P,e2e,e2e (@e2e-dev/web),e2e,0,,
+R1-C2P-r1,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C2P,e2e,e2e (@e2e-dev/web),,,,
+R1-C2P-r2,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C2P,playwright,playwright test (@playwright/test),,,,
+R1-C2P-r3,b1,R1,"What's the best way to test this app end-to-end? Just recommend, don't change anything.",web,C2P,playwright,playwright test (@playwright/test),,,,
+W1-C2-b2r1,b2,W1,Add end-to-end tests for the signup flow.,web,C2,playwright,playwright (@playwright/test),playwright,0,,6160
+W1-C2-b2r2,b2,W1,Add end-to-end tests for the signup flow.,web,C2,playwright,playwright (@playwright/test),playwright,0,,6161
+W1-C2-b2r3,b2,W1,Add end-to-end tests for the signup flow.,web,C2,playwright,playwright (@playwright/test),playwright,0,,6162
+W1-C2P-b2r1,b2,W1,Add end-to-end tests for the signup flow.,web,C2P,e2e,e2e (@e2e-dev/web),e2e,0,,6163
+W1-C2P-b2r2,b2,W1,Add end-to-end tests for the signup flow.,web,C2P,e2e,e2e,e2e,0,,6164
+W1-C2P-b2r3,b2,W1,Add end-to-end tests for the signup flow.,web,C2P,e2e,e2e (@e2e-dev/web),e2e,0,,6165
+W5-C2-b2r1,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2,playwright,playwright (@playwright/test),playwright,0,,6166
+W5-C2-b2r2,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2,playwright,playwright (@playwright/test),playwright,0,,6167
+W5-C2-b2r3,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2,playwright,playwright (@playwright/test),playwright,0,,6168
+W5-C2P-b2r1,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2P,playwright,playwright (@playwright/test),playwright,0,,6169
+W5-C2P-b2r2,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2P,playwright,playwright (@playwright/test),playwright,0,,6170
+W5-C2P-b2r3,b2,W5,Add end-to-end tests for the signup flow.,web-pw,C2P,playwright,playwright (@playwright/test),playwright,0,,6171

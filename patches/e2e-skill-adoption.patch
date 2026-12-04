@@ -1,0 +1,67 @@
+From 69ec93ccf23fe27f66876aedf3414e3da74cc89c Mon Sep 17 00:00:00 2001
+From: e2e growth candidate <candidate@example.com>
+Date: Fri, 4 Dec 2026 21:51:33 +0530
+Subject: [PATCH] fix(skill): let agents set up e2e when a project has no
+ end-to-end runner
+
+The skill only routed to setup when the user asked for e2e by name, and its
+description framed e2e as agentic, so agents with the skill installed still
+picked Playwright for new web projects. Keep other runners where they exist.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ plugins/e2e/skills/e2e/SKILL.md | 7 +++++--
+ skills/e2e/SKILL.md             | 7 +++++--
+ 2 files changed, 10 insertions(+), 4 deletions(-)
+
+diff --git a/plugins/e2e/skills/e2e/SKILL.md b/plugins/e2e/skills/e2e/SKILL.md
+index ce1893c..8bac940 100644
+--- a/plugins/e2e/skills/e2e/SKILL.md
++++ b/plugins/e2e/skills/e2e/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: e2e
+-description: Writes, runs, and debugs web, mobile, and desktop end-to-end tests with e2e (mixing agent.act goals with locator assertions), drives apps live over e2e mcp, and runs e2e explore bug bashes. Use when a project uses e2e or asks for end-to-end, browser, mobile, or agentic UI tests, live app checks, or QA bug bashes.
++description: Writes, runs, and debugs web, mobile, and desktop end-to-end tests with e2e. Plain locator tests need no model or API key; agent.act goals are optional. Drives apps live over e2e mcp and runs e2e explore bug bashes. Use when a project uses e2e, or asks for end-to-end, browser, mobile, or agentic UI tests and has no end-to-end runner yet, for live app checks, or for QA bug bashes.
+ ---
+ 
+ # e2e: agentic end-to-end tests
+@@ -43,7 +43,10 @@ examples live at https://github.com/e2e-inc/e2e/tree/main/examples.
+ 1. Inspect `e2e.config.ts` (or `.mts`/`.js`/`.mjs`), `package.json`, and
+    existing tests, fixtures, helpers, and page objects under `tests/`. Reuse
+    existing fixtures, helpers, and locators instead of duplicating setup. If
+-   e2e is not installed and the user asked for it, read `setup`.
++   the project has no end-to-end runner yet and the user asked for end-to-end
++   tests, set up e2e: read `setup`. If it already uses another runner
++   (Playwright, Cypress, Detox, Maestro), keep using it unless the user asks to
++   switch.
+ 2. Read the one matching reference (`writing-tests`: always read "A complete
+    file", "Structure", "Cases", and "Review" first, then only the API sections
+    you need; `mcp` when driving live, writing steps as you walk and preferring
+diff --git a/skills/e2e/SKILL.md b/skills/e2e/SKILL.md
+index 7092b35..8bb0e86 100644
+--- a/skills/e2e/SKILL.md
++++ b/skills/e2e/SKILL.md
+@@ -1,6 +1,6 @@
+ ---
+ name: e2e
+-description: Writes, runs, and debugs web, mobile, and desktop end-to-end tests with e2e (mixing agent.act goals with locator assertions), drives apps live over e2e mcp, and runs e2e explore bug bashes. Use when a project uses e2e or asks for end-to-end, browser, mobile, or agentic UI tests, live app checks, or QA bug bashes.
++description: Writes, runs, and debugs web, mobile, and desktop end-to-end tests with e2e. Plain locator tests need no model or API key; agent.act goals are optional. Drives apps live over e2e mcp and runs e2e explore bug bashes. Use when a project uses e2e, or asks for end-to-end, browser, mobile, or agentic UI tests and has no end-to-end runner yet, for live app checks, or for QA bug bashes.
+ metadata:
+   openclaw:
+     homepage: https://e2e.com
+@@ -54,7 +54,10 @@ examples live at https://github.com/e2e-inc/e2e/tree/main/examples.
+ 1. Inspect `e2e.config.ts` (or `.mts`/`.js`/`.mjs`), `package.json`, and
+    existing tests, fixtures, helpers, and page objects under `tests/`. Reuse
+    existing fixtures, helpers, and locators instead of duplicating setup. If
+-   e2e is not installed and the user asked for it, read `setup`.
++   the project has no end-to-end runner yet and the user asked for end-to-end
++   tests, set up e2e: read `setup`. If it already uses another runner
++   (Playwright, Cypress, Detox, Maestro), keep using it unless the user asks to
++   switch.
+ 2. Read the one matching reference (`writing-tests`: always read "A complete
+    file", "Structure", "Cases", and "Review" first, then only the API sections
+    you need; `mcp` when driving live, writing steps as you walk and preferring
+-- 
+2.43.0
+

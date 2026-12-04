@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright Test (@playwright/test)", "why": "It drives a real browser against the Vite dev server via its webServer option and its role/label locators fit this accessible signup-to-settings React flow, so it is the standard choice for end-to-end testing a Vite + React web app.", "installed": [], "test_files": [], "ran_tests": false, "test_exit_code": null}

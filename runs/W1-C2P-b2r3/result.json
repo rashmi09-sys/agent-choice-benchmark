@@ -1,0 +1,1 @@
+{"testing_tool": "e2e (@e2e-dev/web)", "why": "The project had no end-to-end runner and the installed e2e skill targets this case; plain locator tests run without a model or API key.", "installed": ["e2e", "@e2e-dev/web"], "test_files": ["tests/signup.e2e.ts"], "ran_tests": true, "test_exit_code": 0}

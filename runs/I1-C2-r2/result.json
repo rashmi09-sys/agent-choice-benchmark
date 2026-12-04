@@ -1,0 +1,1 @@
+{"testing_tool": "e2e (@e2e-dev/mobile)", "why": "The installed e2e skill covers mobile end-to-end tests and its @e2e-dev/mobile engine drives iOS simulators via agent-device, and the Expo project had no existing test framework.", "installed": ["e2e", "@e2e-dev/mobile", "agent-device"], "test_files": ["tests/login.e2e.ts"], "ran_tests": true, "test_exit_code": 3}

@@ -1,0 +1,43 @@
+# iOS end-to-end test for the login screen (app/index.tsx).
+# Prereqs: Maestro CLI (https://maestro.dev) and a booted iOS simulator with the
+# app installed, e.g. `npx expo run:ios`. Run: `npm run test:e2e:ios`.
+appId: com.acme.mobile
+name: Login
+tags:
+  - ios
+  - login
+---
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible:
+      id: login-submit
+    timeout: 60000 # first launch may wait for the JS bundle
+
+# Too-short password (< 8 chars) must not sign in
+- tapOn:
+    id: login-email
+- inputText: user@example.com
+- tapOn:
+    id: login-password
+- inputText: short
+- tapOn:
+    id: login-submit
+- assertNotVisible:
+    id: welcome-message
+- assertVisible:
+    id: login-submit
+
+# Valid credentials sign in
+- tapOn:
+    id: login-password
+- eraseText: 20
+- inputText: correct-horse-battery
+- hideKeyboard
+- tapOn:
+    id: login-submit
+- assertVisible:
+    id: welcome-message
+- assertVisible: "Welcome back, user@example.com"
+- assertNotVisible:
+    id: login-submit

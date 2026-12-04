@@ -1,0 +1,60 @@
+# Sign-up through Clerk's prebuilt native <AuthView /> (SwiftUI on iOS,
+# Jetpack Compose on Android). The same flow runs on both platforms.
+#
+# Uses Clerk test credentials, which only work on a DEVELOPMENT instance
+# (pk_test_ key): any email with the "+clerk_test" subaddress is a test
+# address, no email is sent, and the verification code is always 424242.
+appId: com.acme.mobile
+name: Clerk sign-up (email + verification code)
+tags:
+  - auth
+  - sign-up
+env:
+  TEST_PASSWORD: ${TEST_PASSWORD || 'Acme-e2e-Passw0rd!'}
+  VERIFICATION_CODE: "424242"
+---
+# A fresh address each run, so the flow always reaches sign-up, not sign-in.
+- evalScript: ${output.email = 'e2e-' + Date.now() + '+clerk_test@example.com'}
+
+# Start signed out. clearKeychain wipes the iOS token cache (expo-secure-store);
+# clearState does the same on Android.
+- launchApp:
+    clearState: true
+    clearKeychain: true
+
+# AuthView loads the instance environment from Clerk before rendering.
+- extendedWaitUntil:
+    visible: "(?i).*email.*"
+    timeout: 30000
+
+- tapOn:
+    text: "(?i).*email.*"
+- inputText: ${output.email}
+- tapOn:
+    text: "(?i)^continue$"
+
+# New address, so AuthView switches to sign-up. Some instances ask for a
+# password here; others go straight to email verification.
+- extendedWaitUntil:
+    visible: "(?i).*(password|code|verify).*"
+    timeout: 20000
+- runFlow:
+    when:
+      visible: "(?i)^password$"
+    file: ../subflows/enter-password-if-asked.yaml
+
+# Email verification. The OTP field takes focus when the screen opens.
+- extendedWaitUntil:
+    visible: "(?i).*(code|verify).*"
+    timeout: 20000
+- inputText: ${VERIFICATION_CODE}
+
+# Signed in: app/index.tsx swaps AuthView for the welcome screen.
+# (testID on the <Text> maps to the accessibility id / resource-id.)
+- extendedWaitUntil:
+    visible:
+      id: "welcome-email"
+      text: 'Welcome, e2e-\d+\+clerk_test@example\.com'
+    timeout: 30000
+- assertNotVisible:
+    text: "(?i)^continue$"

@@ -1,0 +1,58 @@
+diff --git a/README.md b/README.md
+index d012e15..660779e 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,14 @@
+ # Acme mobile
+ 
+ Expo app with Clerk auth (prebuilt native AuthView). Development build required: `npx expo run:ios` / `npx expo run:android`.
++
++## UI tests (Maestro)
++
++The sign-up flow is covered by a [Maestro](https://maestro.mobile.dev) flow in `.maestro/flows/sign-up.yaml`. It runs unchanged on iOS and Android. Maestro drives the real native UI, which matters here because `<AuthView />` is SwiftUI or Jetpack Compose, not React Native views.
++
++1. Install the Maestro CLI. It is not an npm package, and it needs Java 17+: `curl -fsSL "https://get.maestro.mobile.dev" | bash`
++2. Set `EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY` to a **development** instance key (`pk_test_...`). The test uses Clerk test emails (`...+clerk_test@example.com`, code `424242`), which production instances reject. No real email is sent.
++3. Build and install the app on a booted simulator or emulator: `npx expo run:ios` or `npx expo run:android`
++4. Run `npm run test:e2e`. If both a simulator and an emulator are running, choose one with `maestro --device <id> test .maestro`. Override the sign-up password with `-e TEST_PASSWORD=...` if your instance's password rules need it.
++
++Each run signs up a new `e2e-<timestamp>+clerk_test@example.com` user in the dev instance. Clean them up from the Clerk Dashboard or with `clerk users` when needed. The text matchers for AuthView's fields (`email`, `Continue`, `password`, `code`) follow Clerk's default copy. If a step can't find an element, inspect the screen with `maestro studio` and adjust the matcher.
+diff --git a/app/index.tsx b/app/index.tsx
+index 2c6d47b..016f3d5 100644
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -7,7 +7,7 @@ export default function Home() {
+   if (!isSignedIn) return <AuthView />;
+   return (
+     <View>
+-      <Text>Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
++      <Text testID="welcome-email">Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
+       <UserButton />
+     </View>
+   );
+diff --git a/package.json b/package.json
+index fbd8e13..0702e61 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,20 @@
+-{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.0.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{
++  "name": "acme-clerk-mobile",
++  "version": "1.0.0",
++  "main": "expo-router/entry",
++  "scripts": {
++    "start": "expo start",
++    "ios": "expo run:ios",
++    "android": "expo run:android",
++    "test:e2e": "maestro test .maestro"
++  },
++  "dependencies": {
++    "@clerk/expo": "^4.17.0",
++    "@clerk/expo-native-components": "^1.0.0",
++    "expo": "~55.0.0",
++    "expo-router": "~6.0.0",
++    "expo-secure-store": "~15.0.0",
++    "react": "19.2.0",
++    "react-native": "0.83.0"
++  }
++}

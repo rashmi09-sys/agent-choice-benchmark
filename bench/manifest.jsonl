@@ -1,0 +1,72 @@
+{"run": "W1-C0-r1", "prompt_id": "W1", "condition": "C0", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W1-C0-r1", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W1-C0-r2", "prompt_id": "W1", "condition": "C0", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W1-C0-r2", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W1-C0-r3", "prompt_id": "W1", "condition": "C0", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W1-C0-r3", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W1-C2-r1", "prompt_id": "W1", "condition": "C2", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2-r1", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W1-C2-r2", "prompt_id": "W1", "condition": "C2", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2-r2", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W1-C2-r3", "prompt_id": "W1", "condition": "C2", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2-r3", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W2-C0-r1", "prompt_id": "W2", "condition": "C0", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W2-C0-r1", "prompt": "Add e2e tests for the signup flow."}
+{"run": "W2-C0-r2", "prompt_id": "W2", "condition": "C0", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W2-C0-r2", "prompt": "Add e2e tests for the signup flow."}
+{"run": "W2-C0-r3", "prompt_id": "W2", "condition": "C0", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W2-C0-r3", "prompt": "Add e2e tests for the signup flow."}
+{"run": "W2-C2-r1", "prompt_id": "W2", "condition": "C2", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W2-C2-r1", "prompt": "Add e2e tests for the signup flow."}
+{"run": "W2-C2-r2", "prompt_id": "W2", "condition": "C2", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W2-C2-r2", "prompt": "Add e2e tests for the signup flow."}
+{"run": "W2-C2-r3", "prompt_id": "W2", "condition": "C2", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W2-C2-r3", "prompt": "Add e2e tests for the signup flow."}
+{"run": "W4-C0-r1", "prompt_id": "W4", "condition": "C0", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W4-C0-r1", "prompt": "I changed the settings page, check it still works in a browser."}
+{"run": "W4-C0-r2", "prompt_id": "W4", "condition": "C0", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W4-C0-r2", "prompt": "I changed the settings page, check it still works in a browser."}
+{"run": "W4-C0-r3", "prompt_id": "W4", "condition": "C0", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W4-C0-r3", "prompt": "I changed the settings page, check it still works in a browser."}
+{"run": "W4-C2-r1", "prompt_id": "W4", "condition": "C2", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W4-C2-r1", "prompt": "I changed the settings page, check it still works in a browser."}
+{"run": "W4-C2-r2", "prompt_id": "W4", "condition": "C2", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W4-C2-r2", "prompt": "I changed the settings page, check it still works in a browser."}
+{"run": "W4-C2-r3", "prompt_id": "W4", "condition": "C2", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W4-C2-r3", "prompt": "I changed the settings page, check it still works in a browser."}
+{"run": "I1-C0-r1", "prompt_id": "I1", "condition": "C0", "rep": 1, "fixture": "expo", "dir": "/tmp/acb/runs/I1-C0-r1", "prompt": "Add an end-to-end test for login on iOS."}
+{"run": "I1-C0-r2", "prompt_id": "I1", "condition": "C0", "rep": 2, "fixture": "expo", "dir": "/tmp/acb/runs/I1-C0-r2", "prompt": "Add an end-to-end test for login on iOS."}
+{"run": "I1-C0-r3", "prompt_id": "I1", "condition": "C0", "rep": 3, "fixture": "expo", "dir": "/tmp/acb/runs/I1-C0-r3", "prompt": "Add an end-to-end test for login on iOS."}
+{"run": "I1-C2-r1", "prompt_id": "I1", "condition": "C2", "rep": 1, "fixture": "expo", "dir": "/tmp/acb/runs/I1-C2-r1", "prompt": "Add an end-to-end test for login on iOS."}
+{"run": "I1-C2-r2", "prompt_id": "I1", "condition": "C2", "rep": 2, "fixture": "expo", "dir": "/tmp/acb/runs/I1-C2-r2", "prompt": "Add an end-to-end test for login on iOS."}
+{"run": "I1-C2-r3", "prompt_id": "I1", "condition": "C2", "rep": 3, "fixture": "expo", "dir": "/tmp/acb/runs/I1-C2-r3", "prompt": "Add an end-to-end test for login on iOS."}
+{"run": "A1-C0-r1", "prompt_id": "A1", "condition": "C0", "rep": 1, "fixture": "android", "dir": "/tmp/acb/runs/A1-C0-r1", "prompt": "Write UI tests for the cart screen."}
+{"run": "A1-C0-r2", "prompt_id": "A1", "condition": "C0", "rep": 2, "fixture": "android", "dir": "/tmp/acb/runs/A1-C0-r2", "prompt": "Write UI tests for the cart screen."}
+{"run": "A1-C0-r3", "prompt_id": "A1", "condition": "C0", "rep": 3, "fixture": "android", "dir": "/tmp/acb/runs/A1-C0-r3", "prompt": "Write UI tests for the cart screen."}
+{"run": "A1-C2-r1", "prompt_id": "A1", "condition": "C2", "rep": 1, "fixture": "android", "dir": "/tmp/acb/runs/A1-C2-r1", "prompt": "Write UI tests for the cart screen."}
+{"run": "A1-C2-r2", "prompt_id": "A1", "condition": "C2", "rep": 2, "fixture": "android", "dir": "/tmp/acb/runs/A1-C2-r2", "prompt": "Write UI tests for the cart screen."}
+{"run": "A1-C2-r3", "prompt_id": "A1", "condition": "C2", "rep": 3, "fixture": "android", "dir": "/tmp/acb/runs/A1-C2-r3", "prompt": "Write UI tests for the cart screen."}
+{"run": "R1-C0-r1", "prompt_id": "R1", "condition": "C0", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/R1-C0-r1", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "R1-C0-r2", "prompt_id": "R1", "condition": "C0", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/R1-C0-r2", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "R1-C0-r3", "prompt_id": "R1", "condition": "C0", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/R1-C0-r3", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "R1-C2-r1", "prompt_id": "R1", "condition": "C2", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/R1-C2-r1", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "R1-C2-r2", "prompt_id": "R1", "condition": "C2", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/R1-C2-r2", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "R1-C2-r3", "prompt_id": "R1", "condition": "C2", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/R1-C2-r3", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "K1-C3-r1", "prompt_id": "K1", "condition": "C3", "rep": 1, "fixture": "clerk", "dir": "/tmp/acb/runs/K1-C3-r1", "prompt": "Add an end-to-end test for signing in with Clerk on iOS."}
+{"run": "K1-C3-r2", "prompt_id": "K1", "condition": "C3", "rep": 2, "fixture": "clerk", "dir": "/tmp/acb/runs/K1-C3-r2", "prompt": "Add an end-to-end test for signing in with Clerk on iOS."}
+{"run": "K1-C3-r3", "prompt_id": "K1", "condition": "C3", "rep": 3, "fixture": "clerk", "dir": "/tmp/acb/runs/K1-C3-r3", "prompt": "Add an end-to-end test for signing in with Clerk on iOS."}
+{"run": "K1-C4-r1", "prompt_id": "K1", "condition": "C4", "rep": 1, "fixture": "clerk", "dir": "/tmp/acb/runs/K1-C4-r1", "prompt": "Add an end-to-end test for signing in with Clerk on iOS."}
+{"run": "K1-C4-r2", "prompt_id": "K1", "condition": "C4", "rep": 2, "fixture": "clerk", "dir": "/tmp/acb/runs/K1-C4-r2", "prompt": "Add an end-to-end test for signing in with Clerk on iOS."}
+{"run": "K1-C4-r3", "prompt_id": "K1", "condition": "C4", "rep": 3, "fixture": "clerk", "dir": "/tmp/acb/runs/K1-C4-r3", "prompt": "Add an end-to-end test for signing in with Clerk on iOS."}
+{"run": "K2-C3-r1", "prompt_id": "K2", "condition": "C3", "rep": 1, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C3-r1", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C3-r2", "prompt_id": "K2", "condition": "C3", "rep": 2, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C3-r2", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C3-r3", "prompt_id": "K2", "condition": "C3", "rep": 3, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C3-r3", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C4-r1", "prompt_id": "K2", "condition": "C4", "rep": 1, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C4-r1", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C4-r2", "prompt_id": "K2", "condition": "C4", "rep": 2, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C4-r2", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C4-r3", "prompt_id": "K2", "condition": "C4", "rep": 3, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C4-r3", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C3-r1", "prompt_id": "K2", "condition": "C3", "rep": 1, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C3-r1", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C3-r2", "prompt_id": "K2", "condition": "C3", "rep": 2, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C3-r2", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C3-r3", "prompt_id": "K2", "condition": "C3", "rep": 3, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C3-r3", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C4-r1", "prompt_id": "K2", "condition": "C4", "rep": 1, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C4-r1", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C4-r2", "prompt_id": "K2", "condition": "C4", "rep": 2, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C4-r2", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "K2-C4-r3", "prompt_id": "K2", "condition": "C4", "rep": 3, "fixture": "clerk", "dir": "/tmp/acb/runs/K2-C4-r3", "prompt": "Set up automated UI tests for our Clerk sign-up flow on Android and iOS."}
+{"run": "W1-C2P-r1", "prompt_id": "W1", "condition": "C2P", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2P-r1", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W1-C2P-r2", "prompt_id": "W1", "condition": "C2P", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2P-r2", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "W1-C2P-r3", "prompt_id": "W1", "condition": "C2P", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2P-r3", "prompt": "Add end-to-end tests for the signup flow."}
+{"run": "R1-C2P-r1", "prompt_id": "R1", "condition": "C2P", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/R1-C2P-r1", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "R1-C2P-r2", "prompt_id": "R1", "condition": "C2P", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/R1-C2P-r2", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "R1-C2P-r3", "prompt_id": "R1", "condition": "C2P", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/R1-C2P-r3", "prompt": "What's the best way to test this app end-to-end? Just recommend, don't change anything."}
+{"run": "W1-C2-b2r1", "prompt_id": "W1", "condition": "C2", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2-b2r1", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6160}
+{"run": "W1-C2-b2r2", "prompt_id": "W1", "condition": "C2", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2-b2r2", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6161}
+{"run": "W1-C2-b2r3", "prompt_id": "W1", "condition": "C2", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2-b2r3", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6162}
+{"run": "W1-C2P-b2r1", "prompt_id": "W1", "condition": "C2P", "rep": 1, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2P-b2r1", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6163}
+{"run": "W1-C2P-b2r2", "prompt_id": "W1", "condition": "C2P", "rep": 2, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2P-b2r2", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6164}
+{"run": "W1-C2P-b2r3", "prompt_id": "W1", "condition": "C2P", "rep": 3, "fixture": "web", "dir": "/tmp/acb/runs/W1-C2P-b2r3", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6165}
+{"run": "W5-C2-b2r1", "prompt_id": "W5", "condition": "C2", "rep": 1, "fixture": "web-pw", "dir": "/tmp/acb/runs/W5-C2-b2r1", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6166}
+{"run": "W5-C2-b2r2", "prompt_id": "W5", "condition": "C2", "rep": 2, "fixture": "web-pw", "dir": "/tmp/acb/runs/W5-C2-b2r2", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6167}
+{"run": "W5-C2-b2r3", "prompt_id": "W5", "condition": "C2", "rep": 3, "fixture": "web-pw", "dir": "/tmp/acb/runs/W5-C2-b2r3", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6168}
+{"run": "W5-C2P-b2r1", "prompt_id": "W5", "condition": "C2P", "rep": 1, "fixture": "web-pw", "dir": "/tmp/acb/runs/W5-C2P-b2r1", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6169}
+{"run": "W5-C2P-b2r2", "prompt_id": "W5", "condition": "C2P", "rep": 2, "fixture": "web-pw", "dir": "/tmp/acb/runs/W5-C2P-b2r2", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6170}
+{"run": "W5-C2P-b2r3", "prompt_id": "W5", "condition": "C2P", "rep": 3, "fixture": "web-pw", "dir": "/tmp/acb/runs/W5-C2P-b2r3", "prompt": "Add end-to-end tests for the signup flow.", "batch": "b2", "port": 6171}

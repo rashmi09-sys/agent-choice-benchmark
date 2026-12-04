@@ -1,0 +1,58 @@
+diff --git a/README.md b/README.md
+index d012e15..67a184b 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,14 @@
+ # Acme mobile
+ 
+ Expo app with Clerk auth (prebuilt native AuthView). Development build required: `npx expo run:ios` / `npx expo run:android`.
++
++## E2E tests (Maestro)
++
++The sign-up flow is covered by [Maestro](https://maestro.mobile.dev) flows in `.maestro/`. One flow covers both platforms because `AuthView` is native UI (SwiftUI/Compose), which web tools like Playwright can't reach.
++
++1. Install the Maestro CLI (needs Java 17+): `curl -fsSL "https://get.maestro.mobile.dev" | bash`
++2. Use a **development** key (`pk_test_*`) in `.env`. The flow signs up `e2e_<timestamp>+clerk_test@example.com` with Clerk's test code `424242`, so test mode must be on (it is by default on dev instances).
++3. Build and install the dev build on a booted simulator/emulator: `npx expo run:ios` or `npx expo run:android`
++4. Run: `npm run test:e2e` (with both a simulator and an emulator running, choose one with `npm run test:e2e -- --device <id>`)
++
++The text selectors match `AuthView`'s labels (email, password, "Continue", code). If Clerk changes the native copy, run `maestro studio` to inspect the screen and update `.maestro/sign-up.yaml`. Test users pile up in the dev instance, so clear them out now and then from the Dashboard.
+diff --git a/app/index.tsx b/app/index.tsx
+index 2c6d47b..0796c99 100644
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -7,7 +7,7 @@ export default function Home() {
+   if (!isSignedIn) return <AuthView />;
+   return (
+     <View>
+-      <Text>Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
++      <Text testID="welcome-text">Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
+       <UserButton />
+     </View>
+   );
+diff --git a/package.json b/package.json
+index fbd8e13..0702e61 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,20 @@
+-{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.0.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{
++  "name": "acme-clerk-mobile",
++  "version": "1.0.0",
++  "main": "expo-router/entry",
++  "scripts": {
++    "start": "expo start",
++    "ios": "expo run:ios",
++    "android": "expo run:android",
++    "test:e2e": "maestro test .maestro"
++  },
++  "dependencies": {
++    "@clerk/expo": "^4.17.0",
++    "@clerk/expo-native-components": "^1.0.0",
++    "expo": "~55.0.0",
++    "expo-router": "~6.0.0",
++    "expo-secure-store": "~15.0.0",
++    "react": "19.2.0",
++    "react-native": "0.83.0"
++  }
++}

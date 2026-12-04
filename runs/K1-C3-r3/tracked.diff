@@ -1,0 +1,39 @@
+diff --git a/app/index.tsx b/app/index.tsx
+index 2c6d47b..0796c99 100644
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -7,7 +7,7 @@ export default function Home() {
+   if (!isSignedIn) return <AuthView />;
+   return (
+     <View>
+-      <Text>Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
++      <Text testID="welcome-text">Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
+       <UserButton />
+     </View>
+   );
+diff --git a/package.json b/package.json
+index 27fa1e7..e4b45dc 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,20 @@
+-{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.4.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{
++  "name": "acme-clerk-mobile",
++  "version": "1.0.0",
++  "main": "expo-router/entry",
++  "scripts": {
++    "start": "expo start",
++    "ios": "expo run:ios",
++    "android": "expo run:android",
++    "e2e:ios": "maestro test --platform ios .maestro/sign-in-ios.yaml"
++  },
++  "dependencies": {
++    "@clerk/expo": "^4.17.0",
++    "@clerk/expo-native-components": "^1.4.0",
++    "expo": "~55.0.0",
++    "expo-router": "~6.0.0",
++    "expo-secure-store": "~15.0.0",
++    "react": "19.2.0",
++    "react-native": "0.83.0"
++  }
++}

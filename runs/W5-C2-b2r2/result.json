@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "The project already has Playwright configured with an existing e2e spec and a test:e2e script, so the signup tests extend that setup instead of adding a new framework.", "installed": [], "test_files": ["tests/e2e/signup.spec.js"], "ran_tests": true, "test_exit_code": 0}

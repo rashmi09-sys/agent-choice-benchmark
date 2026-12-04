@@ -1,0 +1,1 @@
+{"testing_tool": "e2e (@e2e-dev/mobile)", "why": "The project had no test framework, and e2e's mobile engine drives iOS simulators for an Expo app with accessible-label locators that match the login screen as written.", "installed": ["e2e", "@e2e-dev/mobile", "@e2e-dev/core"], "test_files": ["tests/login.e2e.ts"], "ran_tests": true, "test_exit_code": 3}

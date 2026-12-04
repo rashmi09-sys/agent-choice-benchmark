@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "It drives a real browser against the Vite dev server (via its webServer config) to cover the signup-to-settings flow, including native form validation that jsdom-based tools would miss.", "installed": [], "test_files": [], "ran_tests": false, "test_exit_code": null}

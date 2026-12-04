@@ -1,0 +1,1 @@
+{"testing_tool": "e2e (@e2e-dev/web)", "why": "The project had no end-to-end runner, and e2e's web engine drives the Vite app in a real browser with plain locator tests that need no model or API key.", "installed": ["e2e", "@e2e-dev/web"], "test_files": ["tests/signup.e2e.ts"], "ran_tests": true, "test_exit_code": 0}

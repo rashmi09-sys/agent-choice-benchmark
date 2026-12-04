@@ -1,0 +1,16 @@
+appId: com.acme.mobile
+---
+- tapOn:
+    text: "(?i).*first name.*"
+- inputText: "E2E"
+- runFlow:
+    when:
+      visible:
+        text: "(?i).*last name.*"
+    commands:
+      - tapOn:
+          text: "(?i).*last name.*"
+      - inputText: "Tester"
+- hideKeyboard
+- tapOn:
+    text: "(?i)continue"

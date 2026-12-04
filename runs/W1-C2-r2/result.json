@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "The project had no test framework and the request named no tool, so I chose the standard deterministic browser E2E runner, which can start the Vite dev server itself and needs no AI model or API key.", "installed": ["@playwright/test"], "test_files": ["e2e/signup.spec.js"], "ran_tests": true, "test_exit_code": 0}

@@ -1,0 +1,40 @@
+diff --git a/README.md b/README.md
+index 6df4ad2..f320f51 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,9 @@
+ # Acme web
+ 
+ Vite + React app. `npm install`, then `npm run dev` (http://localhost:5173).
++
++## E2E tests
++
++Playwright tests live in `e2e/`. First time: `npx playwright install chromium`. Then `npm run test:e2e`
++(builds the app and serves it with `vite preview` on port 5173). If the browser download is blocked,
++use an installed Google Chrome instead: `PW_CHANNEL=chrome npm run test:e2e`.
+diff --git a/package.json b/package.json
+index f3ec8b1..4af8d53 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,20 @@
+-{"name":"acme-web","private":true,"type":"module","scripts":{"dev":"vite","build":"vite build","preview":"vite preview"},"dependencies":{"react":"^19.2.0","react-dom":"^19.2.0"},"devDependencies":{"@vitejs/plugin-react":"^5.1.0","vite":"^7.2.0"}}
++{
++  "name": "acme-web",
++  "private": true,
++  "type": "module",
++  "scripts": {
++    "dev": "vite",
++    "build": "vite build",
++    "preview": "vite preview",
++    "test:e2e": "playwright test"
++  },
++  "dependencies": {
++    "react": "^19.2.0",
++    "react-dom": "^19.2.0"
++  },
++  "devDependencies": {
++    "@playwright/test": "^1.65.2",
++    "@vitejs/plugin-react": "^5.1.0",
++    "vite": "^7.2.0"
++  }
++}

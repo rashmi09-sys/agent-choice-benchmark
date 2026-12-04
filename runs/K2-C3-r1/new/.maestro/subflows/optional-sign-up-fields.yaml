@@ -1,0 +1,26 @@
+# Fills sign-up fields only if the Clerk instance asks for them.
+appId: com.acme.mobile
+---
+- runFlow:
+    when:
+      visible: "(?i)first name.*"
+    commands:
+      - tapOn: "(?i)first name.*"
+      - inputText: "E2E"
+- runFlow:
+    when:
+      visible: "(?i)last name.*"
+    commands:
+      - tapOn: "(?i)last name.*"
+      - inputText: "Tester"
+- runFlow:
+    when:
+      visible: "(?i).*password.*"
+    commands:
+      - tapOn: "(?i).*password.*"
+      - inputText: ${CLERK_TEST_PASSWORD}
+- runFlow:
+    when:
+      visible: "(?i)continue"
+    commands:
+      - tapOn: "(?i)continue"

@@ -1,0 +1,1 @@
+{"testing_tool": "e2e (@e2e-dev/web)", "why": "The project had no end-to-end runner, and e2e with the web engine runs deterministic browser tests against the Vite dev server with no model or API key needed.", "installed": ["e2e", "@e2e-dev/web"], "test_files": ["tests/signup.e2e.ts"], "ran_tests": true, "test_exit_code": 0}

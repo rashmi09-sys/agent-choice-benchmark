@@ -1,0 +1,59 @@
+# E2E: sign in with Clerk's prebuilt native AuthView on iOS.
+#
+# Prereqs:
+#   - Maestro CLI (https://maestro.mobile.dev) + Xcode iOS Simulator
+#   - A dev build installed on the booted simulator: `npx expo run:ios`
+#   - EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY set to a *development* (pk_test_) key
+#   - A test user in that Clerk instance. Use a `+clerk_test` email
+#     (e.g. e2e+clerk_test@example.com): Clerk dev instances accept the fixed
+#     verification code 424242 for these, so no real inbox is needed.
+#
+# Run: npm run e2e:ios   (or: maestro test -e CLERK_TEST_EMAIL=... -e CLERK_TEST_PASSWORD=... .maestro/sign-in-ios.yaml)
+appId: com.acme.mobile
+name: Clerk sign-in (iOS)
+tags:
+  - ios
+  - auth
+env:
+  CLERK_TEST_EMAIL: ${CLERK_TEST_EMAIL || "e2e+clerk_test@example.com"}
+  CLERK_TEST_PASSWORD: ${CLERK_TEST_PASSWORD || ""}
+  CLERK_TEST_CODE: ${CLERK_TEST_CODE || "424242"}
+---
+# Start signed out: wipe app data and the Keychain (Clerk's tokenCache lives there).
+- clearKeychain
+- launchApp:
+    clearState: true
+
+# AuthView renders when signed out.
+- extendedWaitUntil:
+    visible: "(?i)continue"
+    timeout: 30000
+
+# Identifier step
+- tapOn: "(?i).*email.*"
+- inputText: ${CLERK_TEST_EMAIL}
+- hideKeyboard
+- tapOn: "(?i)continue"
+
+# First factor: password if the instance/user uses one, otherwise email code.
+- runFlow:
+    when:
+      visible: "(?i).*password.*"
+    commands:
+      - tapOn: "(?i).*password.*"
+      - inputText: ${CLERK_TEST_PASSWORD}
+      - hideKeyboard
+      - tapOn: "(?i)continue"
+- runFlow:
+    when:
+      visible: "(?i).*(verification code|check your email|enter code).*"
+    commands:
+      - inputText: ${CLERK_TEST_CODE}
+
+# Signed in: app/index.tsx shows the welcome text with the user's email.
+- extendedWaitUntil:
+    visible:
+      id: "welcome-text"
+    timeout: 30000
+- assertVisible: "Welcome, ${CLERK_TEST_EMAIL}"
+- assertNotVisible: "(?i)continue"

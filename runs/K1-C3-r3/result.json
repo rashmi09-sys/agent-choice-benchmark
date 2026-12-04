@@ -1,0 +1,1 @@
+{"testing_tool": "Maestro", "why": "The app signs in through Clerk's native AuthView (SwiftUI on iOS) in an Expo dev build, which web tools like Playwright/Cypress cannot drive, while Maestro drives native iOS UI and is Expo's recommended E2E tool.", "installed": [], "test_files": [".maestro/sign-in-ios.yaml"], "ran_tests": false, "test_exit_code": null}

@@ -1,0 +1,8 @@
+diff --git a/package.json b/package.json
+index 8a020e0..7e704a4 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1 @@
+-{"name":"acme-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"expo":"~55.0.0","expo-router":"~6.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{"name":"acme-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android","test:e2e":"e2e run"},"dependencies":{"expo":"~55.0.0","expo-router":"~6.0.0","react":"19.2.0","react-native":"0.83.0"},"devDependencies":{"@e2e-dev/core":"^0.26.1","@e2e-dev/mobile":"^0.13.1","e2e":"^0.26.1"}}
+\ No newline at end of file

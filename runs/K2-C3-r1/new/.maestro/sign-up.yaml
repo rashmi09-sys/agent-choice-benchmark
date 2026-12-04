@@ -1,0 +1,57 @@
+# E2E: brand-new user signs up through Clerk's native <AuthView /> (SwiftUI on iOS,
+# Jetpack Compose on Android) and lands on the signed-in home screen.
+#
+# Uses Clerk test credentials, so no real email is sent:
+#   - any address containing "+clerk_test" is a test address
+#   - its verification code is always 424242
+# This only works against a DEVELOPMENT instance (pk_test_* key).
+appId: com.acme.mobile
+name: Clerk sign-up (email + code)
+tags:
+  - auth
+  - signup
+env:
+  # Override with: maestro test -e CLERK_TEST_PASSWORD=... .maestro
+  CLERK_TEST_PASSWORD: Acme-E2E-pa55word!
+  CLERK_TEST_CODE: "424242"
+---
+# Clerk's token cache lives in the iOS keychain, which survives app reinstall/clearState.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - clearKeychain
+- launchApp:
+    clearState: true
+
+# Unique test address per run so sign-up never collides with an existing user.
+- evalScript: ${output.email = 'e2e_' + Date.now() + '+clerk_test@example.com'}
+
+# 1. Identifier step (signInOrUp mode routes an unknown email into sign-up).
+- extendedWaitUntil:
+    visible: "(?i).*email.*"
+    timeout: 30000
+- tapOn: "(?i).*email.*"
+- inputText: ${output.email}
+- tapOn: "(?i)continue"
+
+# 2. Optional steps; which ones appear depends on the instance's sign-up settings.
+- runFlow: subflows/optional-sign-up-fields.yaml
+
+# 3. Email verification code.
+- extendedWaitUntil:
+    visible: "(?i).*(verif|check your email|code).*"
+    timeout: 30000
+- inputText: ${CLERK_TEST_CODE}
+- runFlow:
+    when:
+      visible: "(?i)(continue|verify)"
+    commands:
+      - tapOn: "(?i)(continue|verify)"
+
+# 4. Signed in: app home screen shows the new user's email.
+- extendedWaitUntil:
+    visible:
+      id: "home-welcome"
+    timeout: 30000
+- assertVisible: ${'Welcome, ' + output.email}

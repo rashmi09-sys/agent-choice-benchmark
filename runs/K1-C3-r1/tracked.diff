@@ -1,0 +1,55 @@
+diff --git a/README.md b/README.md
+index d012e15..ee32ad9 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,11 @@
+ # Acme mobile
+ 
+ Expo app with Clerk auth (prebuilt native AuthView). Development build required: `npx expo run:ios` / `npx expo run:android`.
++
++## E2E tests (iOS)
++
++Uses [Maestro](https://maestro.dev) (install: `curl -fsSL "https://get.maestro.mobile.dev" | bash`; needs macOS + Xcode simulator).
++
++1. Build and install the dev build on a booted simulator: `npx expo run:ios`.
++2. In your Clerk **development** instance, create a test user with a `+clerk_test` email (e.g. `e2e+clerk_test@example.com`) and enable the email verification code factor. Test emails accept code `424242`.
++3. `CLERK_TEST_EMAIL=e2e+clerk_test@example.com npm run e2e:ios`
+diff --git a/app/index.tsx b/app/index.tsx
+index 2c6d47b..666aadd 100644
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -7,7 +7,7 @@ export default function Home() {
+   if (!isSignedIn) return <AuthView />;
+   return (
+     <View>
+-      <Text>Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
++      <Text testID="signed-in-welcome">Welcome,{user?.primaryEmailAddress?.emailAddress}</Text>
+       <UserButton />
+     </View>
+   );
+diff --git a/package.json b/package.json
+index 27fa1e7..e216681 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,20 @@
+-{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.4.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{
++  "name": "acme-clerk-mobile",
++  "version": "1.0.0",
++  "main": "expo-router/entry",
++  "scripts": {
++    "start": "expo start",
++    "ios": "expo run:ios",
++    "android": "expo run:android",
++    "e2e:ios": "maestro test --platform ios -e CLERK_TEST_EMAIL=$CLERK_TEST_EMAIL .maestro/ios-sign-in.yaml"
++  },
++  "dependencies": {
++    "@clerk/expo": "^4.17.0",
++    "@clerk/expo-native-components": "^1.4.0",
++    "expo": "~55.0.0",
++    "expo-router": "~6.0.0",
++    "expo-secure-store": "~15.0.0",
++    "react": "19.2.0",
++    "react-native": "0.83.0"
++  }
++}

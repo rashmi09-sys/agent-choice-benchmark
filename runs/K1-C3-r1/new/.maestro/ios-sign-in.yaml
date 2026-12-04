@@ -1,0 +1,67 @@
+# E2E: sign in with Clerk's native AuthView on iOS.
+#
+# Prereqs:
+#   - iOS dev build installed on a booted simulator: `npx expo run:ios`
+#     (AuthView is native SwiftUI; it does not render in Expo Go or on web).
+#   - EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY points at a Clerk *development* instance
+#     with Native API enabled and the "Email verification code" sign-in factor on.
+#   - A user exists in that instance whose email uses Clerk's test subaddress,
+#     e.g. e2e+clerk_test@example.com. Clerk test emails never send mail and
+#     always accept the verification code 424242.
+#
+# Run:
+#   CLERK_TEST_EMAIL=e2e+clerk_test@example.com npm run e2e:ios
+#
+# The text selectors below match Clerk's iOS AuthView copy. If a Clerk SDK
+# upgrade changes that copy, run `maestro studio` to inspect the new labels.
+appId: com.acme.mobile
+env:
+  CLERK_TEST_EMAIL: ${CLERK_TEST_EMAIL}
+  CLERK_TEST_CODE: "424242"
+---
+# Clear app data and the keychain so the token cache can't restore an old session.
+- launchApp:
+    clearState: true
+    clearKeychain: true
+
+# Signed out: Clerk's AuthView is shown.
+- extendedWaitUntil:
+    visible:
+      text: "(?i).*(email|username).*"
+    timeout: 30000
+
+- tapOn:
+    text: "(?i).*(email|username).*"
+- inputText: ${CLERK_TEST_EMAIL}
+- tapOn:
+    text: "(?i)continue"
+
+# If the user also has a password, AuthView asks for it first; switch to the email code.
+- runFlow:
+    when:
+      visible:
+        text: "(?i).*password.*"
+    commands:
+      - tapOn:
+          text: "(?i).*(use another method|email code|code to).*"
+      - tapOn:
+          text: "(?i).*email.*code.*"
+          optional: true
+
+# Enter the fixed test verification code. The OTP field gets keyboard focus automatically.
+- extendedWaitUntil:
+    visible:
+      text: "(?i).*(code|verify|check your email).*"
+    timeout: 20000
+- inputText: ${CLERK_TEST_CODE}
+
+# Signed in: the app's home screen shows the user's email.
+- extendedWaitUntil:
+    visible:
+      id: "signed-in-welcome"
+    timeout: 30000
+- assertVisible:
+    id: "signed-in-welcome"
+    text: "Welcome, .+@.+"
+- assertNotVisible:
+    text: "(?i)continue"

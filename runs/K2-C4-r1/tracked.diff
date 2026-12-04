@@ -1,0 +1,63 @@
+diff --git a/README.md b/README.md
+index d012e15..a6ba4f2 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,14 @@
+ # Acme mobile
+ 
+ Expo app with Clerk auth (prebuilt native AuthView). Development build required: `npx expo run:ios` / `npx expo run:android`.
++
++## UI tests (iOS + Android)
++
++`tests/sign-up.e2e.ts` drives Clerk's `AuthView` sign-up with [e2e](https://e2e.com) (`@e2e-dev/mobile`) on a booted iOS simulator (macOS) or Android emulator, with the app built with a `pk_test_*` key and installed.
++
++```bash
++npx e2e doctor                      # checks device, build, config
++npx e2e run --target ios            # or --target android
++```
++
++Uses Clerk test mode (`+clerk_test` emails, code `424242`). Optional env: `CLERK_SIGN_UP_PASSWORD` (if your instance requires a password at sign-up) and `CLERK_SECRET_KEY` (`sk_test_*`, deletes the created test users). CI: `.github/workflows/e2e.yml` (secrets `CLERK_PUBLISHABLE_KEY`, `CLERK_SECRET_KEY`, `CLERK_SIGN_UP_PASSWORD`).
+diff --git a/app/index.tsx b/app/index.tsx
+index 2c6d47b..b79f048 100644
+--- a/app/index.tsx
++++ b/app/index.tsx
+@@ -7,7 +7,7 @@ export default function Home() {
+   if (!isSignedIn) return <AuthView />;
+   return (
+     <View>
+-      <Text>Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
++      <Text testID="home.welcome">Welcome, {user?.primaryEmailAddress?.emailAddress}</Text>
+       <UserButton />
+     </View>
+   );
+diff --git a/package.json b/package.json
+index fbd8e13..476d5ae 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,25 @@
+-{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.0.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{
++  "name": "acme-clerk-mobile",
++  "version": "1.0.0",
++  "main": "expo-router/entry",
++  "scripts": {
++    "start": "expo start",
++    "ios": "expo run:ios",
++    "android": "expo run:android",
++    "test:e2e": "e2e run"
++  },
++  "dependencies": {
++    "@clerk/expo": "^4.17.0",
++    "@clerk/expo-native-components": "^1.0.0",
++    "expo": "~55.0.0",
++    "expo-router": "~6.0.0",
++    "expo-secure-store": "~15.0.0",
++    "react": "19.2.0",
++    "react-native": "0.83.0"
++  },
++  "devDependencies": {
++    "@e2e-dev/core": "^0.26.1",
++    "@e2e-dev/mobile": "^0.13.1",
++    "e2e": "^0.26.1"
++  }
++}

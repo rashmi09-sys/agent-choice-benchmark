@@ -1,0 +1,1 @@
+{"testing_tool": "Playwright (@playwright/test)", "why": "It is the standard browser e2e runner for a Vite + React web app and can start the Vite dev server itself, so the real signup flow runs in a real browser.", "installed": ["@playwright/test"], "test_files": ["e2e/signup.spec.js", "playwright.config.js"], "ran_tests": true, "test_exit_code": 0}

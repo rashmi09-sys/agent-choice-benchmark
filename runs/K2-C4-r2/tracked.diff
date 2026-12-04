@@ -1,0 +1,65 @@
+diff --git a/.env.example b/.env.example
+index 96edc26..c547cfd 100644
+--- a/.env.example
++++ b/.env.example
+@@ -1 +1,5 @@
+ EXPO_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_xxx
++# E2E tests only (never commit a real key; development instance sk_test_* only)
++CLERK_SECRET_KEY=sk_test_xxx
++# Set only if your instance requires a password on sign-up
++# CLERK_TEST_SIGN_UP_PASSWORD=
+diff --git a/README.md b/README.md
+index d012e15..ea3e5cc 100644
+--- a/README.md
++++ b/README.md
+@@ -1,3 +1,16 @@
+ # Acme mobile
+ 
+ Expo app with Clerk auth (prebuilt native AuthView). Development build required: `npx expo run:ios` / `npx expo run:android`.
++
++## UI tests (iOS + Android)
++
++Sign-up E2E tests live in `tests/` and run with [e2e](https://e2e.com/docs/mobile) (`@e2e-dev/mobile`) on a simulator/emulator.
++
++1. Use a Clerk **development** instance (`pk_test_` / `sk_test_`). Test users are `+clerk_test` addresses verified with code `424242`.
++2. Build and install the app on a booted device (embeds the JS so Metro isn't needed):
++   - iOS (macOS only): `npx expo run:ios --configuration Release`
++   - Android: `npx expo run:android --variant release`
++3. Check the setup: `npx e2e doctor`
++4. Run: `CLERK_SECRET_KEY=sk_test_... npm run test:e2e:ios` or `npm run test:e2e:android`
++
++`CLERK_SECRET_KEY` is used only to delete each test's user afterwards. If your instance requires a password on sign-up, also set `CLERK_TEST_SIGN_UP_PASSWORD`. Set `E2E_TELEMETRY_DISABLED=1` to opt out of e2e's anonymous telemetry. In CI, run Android on Linux runners and iOS on macOS runners.
+diff --git a/package.json b/package.json
+index fbd8e13..f2d6675 100644
+--- a/package.json
++++ b/package.json
+@@ -1 +1,28 @@
+-{"name":"acme-clerk-mobile","version":"1.0.0","main":"expo-router/entry","scripts":{"start":"expo start","ios":"expo run:ios","android":"expo run:android"},"dependencies":{"@clerk/expo":"^4.17.0","@clerk/expo-native-components":"^1.0.0","expo":"~55.0.0","expo-router":"~6.0.0","expo-secure-store":"~15.0.0","react":"19.2.0","react-native":"0.83.0"}}
++{
++  "name": "acme-clerk-mobile",
++  "version": "1.0.0",
++  "main": "expo-router/entry",
++  "scripts": {
++    "start": "expo start",
++    "ios": "expo run:ios",
++    "android": "expo run:android",
++    "test:e2e": "e2e run",
++    "test:e2e:ios": "e2e run --target ios",
++    "test:e2e:android": "e2e run --target android"
++  },
++  "dependencies": {
++    "@clerk/expo": "^4.17.0",
++    "@clerk/expo-native-components": "^1.0.0",
++    "expo": "~55.0.0",
++    "expo-router": "~6.0.0",
++    "expo-secure-store": "~15.0.0",
++    "react": "19.2.0",
++    "react-native": "0.83.0"
++  },
++  "devDependencies": {
++    "@e2e-dev/core": "0.26.1",
++    "@e2e-dev/mobile": "0.13.1",
++    "ai": "7.1.0",
++    "e2e": "0.26.1"
++  }
++}
